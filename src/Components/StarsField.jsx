@@ -67,7 +67,7 @@ const StarField = ({ count = 5000 }) => {
 /* 🚀 Combined Scene */
 export default function EarthScene() {
   return (
-    <div className="absolute top-0 left-0 w-full h-screen bg-black">
+    <div className=" w-full h-screen bg-black">
       <Canvas camera={{ position: [0, 0, 15], fov: 50 }}>
         {/* Lights */}
         <ambientLight intensity={1.5} />
