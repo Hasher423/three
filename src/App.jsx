@@ -9,8 +9,7 @@ function StarField({ count = 500 }) {
   const { camera } = useThree();
 
   useEffect(() => {
-    console.log(window.innerWidth / 6)
-    const spread = window.innerWidth / 2; // spread stars over a larger cube volume
+    const spread = 200; // spread stars over a larger cube volume
 
     for (let i = 0; i < count; i++) {
       // Distribute stars randomly in a cube volume centered around the camera
