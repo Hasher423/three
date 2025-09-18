@@ -1,54 +1,93 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { OrbitControls, useTexture } from "@react-three/drei";
+import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import * as THREE from "three";
-import { useRef, useEffect } from "react";
-import { OrbitControls } from "@react-three/drei";
+import React, { useRef, useEffect } from "react";
 
-function StarField({ count = 500 }) {
+/* 🌍 Earth Sphere */
+const EarthSphere = () => {
+  const meshOfEarth = useRef();
+  const { viewport } = useThree();
+
+  const earthTexture = useTexture("/images/lgf.png");
+
+  useFrame(() => {
+    if (meshOfEarth.current) {
+      meshOfEarth.current.rotation.y += 0.002; // slow rotation
+    }
+  });
+
+  return (
+    <mesh ref={meshOfEarth} scale={Math.min(viewport.width / 10, 1)}>
+      <sphereGeometry args={[5, 64, 64]} />
+      <meshStandardMaterial map={earthTexture} />
+    </mesh>
+  );
+};
+
+/* ⭐ Star Field */
+const StarField = ({ count = 5000 }) => {
   const ref = useRef();
   const dummy = new THREE.Object3D();
-  const { camera } = useThree();
 
   useEffect(() => {
-    const spread = 200; // spread stars over a larger cube volume
-
+    const spread = 300; // how far stars are spread
     for (let i = 0; i < count; i++) {
-      // Distribute stars randomly in a cube volume centered around the camera
       const x = (Math.random() - 0.5) * spread;
       const y = (Math.random() - 0.5) * spread;
-      const z = (Math.random() - 0.5) * spread - 10; // shift slightly forward
+      const z = (Math.random() - 0.5) * spread - 20;
 
       dummy.position.set(x, y, z);
-
       const scale = Math.random() * 0.2 + 0.05;
       dummy.scale.set(scale, scale, scale);
 
       dummy.updateMatrix();
       ref.current.setMatrixAt(i, dummy.matrix);
     }
-
     ref.current.instanceMatrix.needsUpdate = true;
-  }, [camera, count]);
+  }, [count]);
 
-  useFrame(() =>{
-    ref.current.rotation.y += 0.0005
-  })
+  useFrame(() => {
+    if (ref.current) ref.current.rotation.y += 0.0005; // very slow rotation
+  });
 
   return (
     <instancedMesh ref={ref} args={[null, null, count]}>
       <sphereGeometry args={[0.2, 8, 8]} />
-      <meshStandardMaterial color="white" emissive="white" emissiveIntensity={50} />
+      <meshStandardMaterial
+        color="white"
+        emissive="white"
+        emissiveIntensity={5}
+      />
     </instancedMesh>
   );
-}
+};
 
-export default function StarsField() {
+/* 🚀 Combined Scene */
+export default function EarthScene() {
   return (
-    <div className="max-w-screen h-screen bg-black">
-      <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
-        <ambientLight intensity={0.5} />
-        <pointLight position={[0, 0, 0]} intensity={10} />
-        <StarField count={10000} />
-        <OrbitControls enableDamping={true} />
+    <div className="absolute top-0 left-0 w-full h-screen bg-black">
+      <Canvas camera={{ position: [0, 0, 15], fov: 50 }}>
+        {/* Lights */}
+        <ambientLight intensity={1.5} />
+        <directionalLight position={[10, 10, 10]} />
+
+        {/* Objects */}
+        <EarthSphere />
+        <StarField count={7000} />
+
+        {/* Effects */}
+        <EffectComposer>
+          <Bloom
+            intensity={1.5}
+            kernelSize={1}
+            luminanceThreshold={0.2}
+            luminanceSmoothing={0.9}
+          />
+        </EffectComposer>
+
+        {/* Controls */}
+        <OrbitControls enableDamping enableZoom={false} />
       </Canvas>
     </div>
   );

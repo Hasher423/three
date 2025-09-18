@@ -1,26 +1,54 @@
-import { Canvas } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
-import React from 'react'
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { OrbitControls, useTexture } from "@react-three/drei";
+import React, { useRef } from "react";
+import { Bloom, EffectComposer } from "@react-three/postprocessing";
+
+const EarthSphere = () => {
+  const meshOfEarth = useRef();
+  const { viewport } = useThree(); // gives width/height in world units
+
+  // Load texture from /public/images
+  const earthTexture = useTexture("/images/lgf.png");
+
+  // Rotate Earth slowly
+  useFrame(() => {
+    if (meshOfEarth.current) {
+      meshOfEarth.current.rotation.y += 0.008;
+    }
+  });
+
+  return (
+    <mesh ref={meshOfEarth} scale={Math.min(viewport.width / 10, 1)}>
+      <sphereGeometry args={[5, 64, 64]} />
+      <meshStandardMaterial map={earthTexture} />
+    </mesh>
+  );
+};
 
 const Earth = () => {
   return (
-    <div className='absolute m-0 top-0 left-0 w-screen h-screen'>
-      <Canvas className='w-full h-full' camera={{ position: [0, 0, 15], fov: 50 }}>
-        <ambientLight intensity={0.5} />
+    <div className="absolute top-0 left-0 w-full h-screen m-0">
+      <Canvas
+        className="w-full h-full"
+        camera={{ position: [0, 0, 15], fov: 50 }}
+      >
+        <ambientLight intensity={2} />
         <directionalLight position={[10, 10, 10]} />
-        <mesh position={[0, 0, 0]}>
-          <sphereGeometry args={[5, 64, 64]} />
-          <meshStandardMaterial
-            color="blue"
-            bumpScale={0.3}
-            metalness={0.2}
-            roughness={1}
+        <EarthSphere />
+
+        <EffectComposer>
+          <Bloom
+            intensity={2}
+            kernelSize={1}
+            luminanceThreshold={0.1}
+            luminanceSmoothing={0.9}
           />
-        </mesh>
-        <OrbitControls />
+        </EffectComposer>
+        {/* Optional: add controls for better UX */}
+        {/* <OrbitControls enableZoom={false} /> */}
       </Canvas>
     </div>
-  )
-}
+  );
+};
 
-export default Earth
+export default Earth;
