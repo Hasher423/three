@@ -14,7 +14,7 @@ const EarthSphere = () => {
 
   useFrame(() => {
     if (meshOfEarth.current) {
-      meshOfEarth.current.rotation.y += 0.002; // slow rotation
+      meshOfEarth.current.rotation.y += 0.008; // slow rotation
     }
   });
 
@@ -49,7 +49,7 @@ const StarField = ({ count = 5000 }) => {
   }, [count]);
 
   useFrame(() => {
-    if (ref.current) ref.current.rotation.y += 0.0005; // very slow rotation
+    if (ref.current) ref.current.rotation.y += 0.0008; // very slow rotation
   });
 
   return (
@@ -75,7 +75,7 @@ export default function EarthScene() {
 
         {/* Objects */}
         <EarthSphere />
-        <StarField count={7000} />
+        <StarField count={3000} />
 
         {/* Effects */}
         <EffectComposer>
