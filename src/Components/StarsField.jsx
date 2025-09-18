@@ -10,6 +10,7 @@ const EarthSphere = () => {
   const { viewport } = useThree();
 
   const earthTexture = useTexture("/images/lgf.png");
+  
 
   useFrame(() => {
     if (meshOfEarth.current) {
@@ -18,7 +19,7 @@ const EarthSphere = () => {
   });
 
   return (
-    <mesh ref={meshOfEarth} scale={Math.min(viewport.width / 10, 1)}>
+    <mesh ref={meshOfEarth} scale={Math.min(viewport.width / 15, 1)}>
       <sphereGeometry args={[5, 64, 64]} />
       <meshStandardMaterial map={earthTexture} />
     </mesh>
@@ -57,7 +58,7 @@ const StarField = ({ count = 5000 }) => {
       <meshStandardMaterial
         color="white"
         emissive="white"
-        emissiveIntensity={5}
+        emissiveIntensity={6}
       />
     </instancedMesh>
   );
