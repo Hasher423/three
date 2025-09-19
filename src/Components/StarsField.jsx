@@ -10,7 +10,7 @@ const EarthSphere = () => {
   const { viewport } = useThree();
 
   const earthTexture = useTexture("/images/lgf.png");
-  
+
 
   useFrame(() => {
     if (meshOfEarth.current) {
@@ -88,7 +88,10 @@ export default function EarthScene() {
         </EffectComposer>
 
         {/* Controls */}
-        <OrbitControls enableDamping enableZoom={false} />
+        {/* <OrbitControls enableDamping enableZoom={false}
+          minPolarAngle={Math.PI / 2} // lock vertical up/down
+          maxPolarAngle={Math.PI / 2} // lock vertical 
+        /> */}
       </Canvas>
     </div>
   );
