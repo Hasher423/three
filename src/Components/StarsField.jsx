@@ -89,13 +89,7 @@ export default function EarthScene() {
         </EffectComposer>
 
         {/* Controls */}
-        <OrbitControls
-          enableDamping
-          enableZoom={false}
-          enablePan={false}
-          minPolarAngle={Math.PI / 2} // lock vertical up/down
-          maxPolarAngle={Math.PI / 2} // lock vertical 
-        />
+        
       </Canvas>
     </div>
   );
