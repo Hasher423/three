@@ -2,7 +2,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, useTexture } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import * as THREE from "three";
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useMemo } from "react";
 
 /* 🌍 Earth Sphere */
 const EarthSphere = () => {
@@ -10,7 +10,6 @@ const EarthSphere = () => {
   const { viewport } = useThree();
 
   const earthTexture = useTexture("/images/lgf.png");
-
 
   useFrame(() => {
     if (meshOfEarth.current) {
@@ -26,49 +25,53 @@ const EarthSphere = () => {
   );
 };
 
-/* ⭐ Star Field */
-const StarField = ({ count = 5000 }) => {
-  const ref = useRef();
-  const dummy = new THREE.Object3D();
+/* ⭐ Optimized Star Field using Points */
+const StarField = ({ count = 2000 }) => {
+  const pointsRef = useRef();
 
-  useEffect(() => {
-    const spread = 300; // how far stars are spread
+  // Precompute random star positions once
+  const positions = useMemo(() => {
+    const spread = 300;
+    const arr = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      const x = (Math.random() - 0.5) * spread;
-      const y = (Math.random() - 0.5) * spread;
-      const z = (Math.random() - 0.5) * spread - 20;
-
-      dummy.position.set(x, y, z);
-      const scale = Math.random() * 0.2 + 0.05;
-      dummy.scale.set(scale, scale, scale);
-
-      dummy.updateMatrix();
-      ref.current.setMatrixAt(i, dummy.matrix);
+      arr[i * 3] = (Math.random() - 0.5) * spread;
+      arr[i * 3 + 1] = (Math.random() - 0.5) * spread;
+      arr[i * 3 + 2] = (Math.random() - 0.5) * spread - 50;
     }
-    ref.current.instanceMatrix.needsUpdate = true;
+    return arr;
   }, [count]);
 
   useFrame(() => {
-    if (ref.current) ref.current.rotation.y += 0.0008; // very slow rotation
+    if (pointsRef.current) {
+      pointsRef.current.rotation.y += 0.0005; // super slow galaxy rotation
+    }
   });
 
   return (
-    <instancedMesh ref={ref} args={[null, null, count]}>
-      <sphereGeometry args={[0.2, 8, 8]} />
-      <meshStandardMaterial
+    <points ref={pointsRef}>
+      <bufferGeometry>
+        <bufferAttribute
+          attach="attributes-position"
+          array={positions}
+          count={count}
+          itemSize={3}
+        />
+      </bufferGeometry>
+      <pointsMaterial
+        size={0.5}
         color="white"
-        emissive="white"
-        emissiveIntensity={6}
+        sizeAttenuation
+        transparent
+        depthWrite={false}
       />
-    </instancedMesh>
+    </points>
   );
 };
 
 /* 🚀 Combined Scene */
 export default function EarthScene() {
-
   return (
-    <div className=" w-full h-screen bg-black">
+    <div className="w-full h-screen bg-black">
       <Canvas camera={{ position: [0, 0, 15], fov: 50 }}>
         {/* Lights */}
         <ambientLight intensity={1.5} />
@@ -76,12 +79,12 @@ export default function EarthScene() {
 
         {/* Objects */}
         <EarthSphere />
-        <StarField count={3000} />
+        <StarField count={2000} />
 
         {/* Effects */}
         <EffectComposer>
           <Bloom
-            intensity={5}
+            intensity={1.5}
             kernelSize={10}
             luminanceThreshold={0.2}
             luminanceSmoothing={0.9}
@@ -89,9 +92,7 @@ export default function EarthScene() {
         </EffectComposer>
 
         {/* Controls */}
-        {/* <OrbitControls
-          enableZoom={false}
-        /> */}
+        {/* <OrbitControls enableZoom={false} /> */}
       </Canvas>
     </div>
   );
