@@ -9,8 +9,8 @@ const App = () => {
   return (
     <div>
       <StarsField />
-      <Mixtext />
-      {/* <AfterMix /> */}
+      {/* <Mixtext /> */}
+      <AfterMix />
     </div>
   )
 }
