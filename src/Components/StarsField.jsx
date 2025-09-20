@@ -81,7 +81,7 @@ export default function EarthScene() {
         {/* Effects */}
         <EffectComposer>
           <Bloom
-            intensity={2.5}
+            intensity={5}
             kernelSize={10}
             luminanceThreshold={0.2}
             luminanceSmoothing={0.9}
