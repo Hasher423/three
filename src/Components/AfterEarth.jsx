@@ -16,7 +16,7 @@ const AfterEarth = () => {
       },
       duration: 3,
       scrambleText: {
-        text: "CREATIVE IMMERSIVE DYNAMIC EXPERINCES THAT MOVE WITH YOU ! and interactivity using THREE.JS that is more than you imagination ! ",
+        text: "CREATIVE IMMERSIVE DYNAMIC EXPERINCES THAT MOVE WITH YOU ! and interactivity using THREE.JS that is more than youR  imagination ! ",
         chars: "lowercase", // "upperCase", "lowerCase", "symbols", or custom string
         speed: 0.7
       }
@@ -24,18 +24,32 @@ const AfterEarth = () => {
   }, []);
 
   return (
-    <div className="relative">
+    <div className="relative  ">
       <div
-        className="relative h-screen  uppercase overflow-hidden w-full text-white bg-black font-BebasNeue text-[clamp(2rem,calc(4vw+0.9rem),7rem)]
-      leading-[clamp(2rem,calc(4vw+0.9rem),7rem)] 
-      "
+        className="sticky top-0 uppercase overflow-hidden w-full 
+    text-white bg-black font-cinzel 
+    text-[clamp(2rem,calc(4vw+0.9rem),7rem)] 
+    leading-[clamp(2rem,calc(4vw+0.9rem),7rem)]"
         ref={textRef}
       >
       </div>
-      {/* <div className="text-5xl text-white fill-transparent font-bold bg-transparent absolute top-0  z-50 ">
-        Lorem, ipsum dolor. Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptatum debitis nesciunt iusto tenetur! Enim beatae ipsam fugit sit dignissimos eos!
-      </div> */}
+
+      <div className="h-[200vh] w-full bg-black">
+        <h1 className="absolute text-white top-1/2 z-50  font-extrabold text-[clamp(2rem,calc(4vw+0.9rem),7rem)] bg-black  mix-blend-difference uppercase pointer-events-none" > VISIBLE FRONT TEXT </h1>
+        <div className="w-full absolute top-1/2 flex  h-screen bg-transparent">
+          <div className="w-1/3 h-1/3 bg-green-900 m-20">
+
+          </div>
+          <div className="w-1/3 h-1/3 bg-green-900 m-20">
+
+          </div>
+          <div className="w-1/3 h-1/3 bg-green-900 m-20">
+
+          </div>
+        </div>
+      </div>
     </div>
+
   );
 };
 

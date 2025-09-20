@@ -66,6 +66,7 @@ const StarField = ({ count = 5000 }) => {
 
 /* 🚀 Combined Scene */
 export default function EarthScene() {
+
   return (
     <div className=" w-full h-screen bg-black">
       <Canvas camera={{ position: [0, 0, 15], fov: 50 }}>
@@ -80,18 +81,21 @@ export default function EarthScene() {
         {/* Effects */}
         <EffectComposer>
           <Bloom
-            intensity={1.5}
-            kernelSize={1}
+            intensity={2.5}
+            kernelSize={10}
             luminanceThreshold={0.2}
             luminanceSmoothing={0.9}
           />
         </EffectComposer>
 
         {/* Controls */}
-        {/* <OrbitControls enableDamping enableZoom={false}
+        <OrbitControls
+          enableDamping
+          enableZoom={false}
+          enablePan={false}
           minPolarAngle={Math.PI / 2} // lock vertical up/down
           maxPolarAngle={Math.PI / 2} // lock vertical 
-        /> */}
+        />
       </Canvas>
     </div>
   );
