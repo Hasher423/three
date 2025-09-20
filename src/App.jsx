@@ -8,7 +8,7 @@ import AfterMix from './Components/AfterMix'
 const App = () => {
   return (
     <div>
-      {/* <StarsField /> */}
+      <StarsField />
       <Mixtext />
       {/* <AfterMix /> */}
     </div>

@@ -89,7 +89,9 @@ export default function EarthScene() {
         </EffectComposer>
 
         {/* Controls */}
-        
+        {/* <OrbitControls
+          enableZoom={false}
+        /> */}
       </Canvas>
     </div>
   );
