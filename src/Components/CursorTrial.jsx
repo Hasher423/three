@@ -13,22 +13,27 @@ const CursorTrial = () => {
     "https://plus.unsplash.com/premium_photo-1671650125931-7f85b7db0551?w=500&auto=format&fit=crop&q=60",
   ];
 
-  const [loaded, setLoaded] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let loadedCount = 0;
+
+    // preload images
     images.forEach((src) => {
       const img = new Image();
       img.src = src;
       img.onload = () => {
         loadedCount++;
-        if (loadedCount === images.length) setLoaded(true);
+        if (loadedCount === images.length) {
+          // wait for fonts too
+          document.fonts.ready.then(() => setReady(true));
+        }
       };
     });
   }, []);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!ready) return;
 
     const container = document.querySelector(".container");
     let currentIndex = 0;
@@ -85,14 +90,14 @@ const CursorTrial = () => {
 
     window.addEventListener("mousemove", handleMove);
     return () => window.removeEventListener("mousemove", handleMove);
-  }, [loaded]);
+  }, [ready]);
 
   return (
-    <div className="relative w-full h-screen bg-zinc-900 overflow-hidden">
+    <div className="relative pointer-events-none w-full h-screen bg-zinc-900 overflow-hidden">
       <div className="container h-full w-full relative text-center mx-auto">
-        {!loaded ? (
+        {!ready ? (
           <p className="text-white text-3xl absolute inset-0 flex items-center justify-center">
-            Loading images...
+            Loading assets...
           </p>
         ) : (
           <>
