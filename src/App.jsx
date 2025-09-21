@@ -11,8 +11,7 @@ const App = () => {
     useLenis()
   return (
     <div className=''>
-      {/* <StarsField /> */}
-      {/* <Mixtext /> */}
+      <StarsField />
       <TextImg />
       <CursorTrail />
     </div>
