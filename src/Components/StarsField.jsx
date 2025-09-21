@@ -58,7 +58,7 @@ const StarField = ({ count = 2000 }) => {
         />
       </bufferGeometry>
       <pointsMaterial
-        size={0.5}
+        size={0.2}
         color="white"
         sizeAttenuation
         transparent
