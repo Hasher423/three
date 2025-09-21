@@ -4,7 +4,7 @@ import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { ScrollTrigger } from "gsap/all";
 
 gsap.registerPlugin(ScrambleTextPlugin, ScrollTrigger);
-const AfterMix = () => {
+const TextImg = () => {
   const textRef = useRef();
   useEffect(() => {
     gsap.to(textRef.current, {
@@ -55,12 +55,8 @@ const AfterMix = () => {
 
       </div>
 
-      <div className='h-screen w-full bg-red-900'>
-
-      </div>
-
     </div>
   )
 }
 
-export default AfterMix
+export default TextImg

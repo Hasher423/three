@@ -1,19 +1,20 @@
 import { Stars } from '@react-three/drei'
 import React, { useEffect } from 'react'
 import StarsField from './Components/StarsField'
-import Mixtext from './Components/Mixtext'
-import AfterMix from './Components/AfterMix'
+import TextImg from './Components/TextImg'
 import useLenis from './Components/UseLenis'
+import CursorTrail from './Components/CursorTrial'
 
 
 
 const App = () => {
     useLenis()
   return (
-    <div>
-      <StarsField />
+    <div className=''>
+      {/* <StarsField /> */}
       {/* <Mixtext /> */}
-      <AfterMix />
+      <TextImg />
+      <CursorTrail />
     </div>
   )
 }
