@@ -3,6 +3,7 @@ import { OrbitControls, useTexture } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import * as THREE from "three";
 import React, { useRef, useMemo } from "react";
+import { useInView } from "react-intersection-observer";
 
 /* 🌍 Earth Sphere */
 const EarthSphere = () => {
@@ -70,9 +71,12 @@ const StarField = ({ count = 2000 }) => {
 
 /* 🚀 Combined Scene */
 export default function EarthScene() {
+  const { ref, inView } = useInView({
+    threshold: 0.9,
+  })
   return (
-    <div className="w-full h-screen bg-black">
-      <Canvas camera={{ position: [0, 0, 15], fov: 50 }}>
+    <div ref={ref} className="w-full h-screen bg-black">
+      {inView && <Canvas camera={{ position: [0, 0, 15], fov: 50 }}>
         {/* Lights */}
         <ambientLight intensity={1.5} />
         <directionalLight position={[10, 10, 10]} />
@@ -93,7 +97,7 @@ export default function EarthScene() {
 
         {/* Controls */}
         {/* <OrbitControls enableZoom={false} /> */}
-      </Canvas>
+      </Canvas>}
     </div>
   );
 }
