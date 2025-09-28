@@ -101,7 +101,7 @@ const CursorTrial = () => {
           </p>
         ) : (
           <>
-            <p className="absolute top-0 left-0 text-white font-Cinzel mt-6 text-[clamp(7rem,calc(25vw+0.9rem),20rem)] leading-[clamp(3rem,calc(14vmax+3rem),20rem)]">
+            <p className="absolute top-0 left-0 text-white font-Kajiro mt-6 text-[clamp(7rem,calc(25vw+0.9rem),20rem)] leading-[clamp(3rem,calc(14vmax+3rem),20rem)]">
               IT IS THE FUTURE OF WEB DEVELOPMENT !
             </p>
             <p className="absolute bottom-0 text-[2vmax] text-white text-center w-full font-cinzel">
